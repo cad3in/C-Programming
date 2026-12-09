@@ -1,9 +1,6 @@
 Практическая 9. Фактический вывод Git
 > git init -b master
-Initialized empty Git repository in C:/Users/ksushka/Documents/Codex/2026-12-09/referenced-chatgpt-conversation-this-is-an/outputs/Программирование/.git/
-> git config user.name Учебный репозиторий
-> git config user.email practice@example.invalid
-> git config core.autocrlf false
+Initialized empty Git repository in ./.git/
 > git remote add origin programming-remote.git
 > git add lab9_git/README.md
 > git commit -m Add practice folder
