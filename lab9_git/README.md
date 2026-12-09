@@ -11,4 +11,4 @@
 | Fast-forward | `master` переместился вперёд до коммита `feature/uppercase`. В `greeting.txt` стало `HELLO`. |
 | Конфликты | В `file.txt` объединены варианты текста. В `mergesort.py` согласованы обе реализации: деление на две и на четыре части. |
 
-Чтобы посмотреть историю из VS Code, откройте корень проекта и выполните `git log --oneline --graph --all`. Для сдачи через GitHub потребуется привязать нужный репозиторий и отправить историю туда. В этом проекте отправка проверена только на локальном `origin`.
+Чтобы посмотреть историю из VS Code, откройте корень проекта и выполните `git log --oneline --graph --all`. Работа с отчётом и журналом опубликована в репозитории [cad3in/C-Programming](https://github.com/cad3in/C-Programming) в ветке [`practice-9`](https://github.com/cad3in/C-Programming/tree/practice-9/lab9_git). [История учебных коммитов](https://github.com/cad3in/C-Programming/commits/practice-9/) доступна на GitHub.
