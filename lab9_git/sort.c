@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stddef.h>
 
 void sort(int a[], size_t count)
@@ -12,4 +13,14 @@ void sort(int a[], size_t count)
         }
     }
 }
-/* Проверяется на целых числах. */
+int main(void)
+{
+    int a[] = {4, 0};
+    size_t count = sizeof a / sizeof a[0];
+    sort(a, count);
+    for (size_t i = 0; i < count; ++i) {
+        printf("%d ", a[i]);
+    }
+    puts("");
+    return 0;
+}
