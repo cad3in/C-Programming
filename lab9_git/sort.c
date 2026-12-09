@@ -1,3 +1,4 @@
+/* Сортировка вставками. */
 #include <stddef.h>
 
 void sort(int a[], size_t count)
