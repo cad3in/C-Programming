@@ -1,0 +1,411 @@
+Практическая 9. Фактический вывод Git
+> git init -b master
+Initialized empty Git repository in C:/Users/ksushka/Documents/Codex/2026-12-09/referenced-chatgpt-conversation-this-is-an/outputs/Программирование/.git/
+> git config user.name Учебный репозиторий
+> git config user.email practice@example.invalid
+> git config core.autocrlf false
+> git remote add origin programming-remote.git
+> git add lab9_git/README.md
+> git commit -m Add practice folder
+[master (root-commit) 3f7f196] Add practice folder
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lab9_git/README.md
+> git status --short --branch
+## master
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 10/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 5/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 6/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 7/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 8/"
+> git log --oneline -1
+3f7f196 Add practice folder
+> git status --short lab9_git
+?? lab9_git/sort.c
+> git add lab9_git/sort.c
+> git status --short lab9_git
+A  lab9_git/sort.c
+> git commit -m Add insertion sort
+[master dbaddbd] Add insertion sort
+ 1 file changed, 14 insertions(+)
+ create mode 100644 lab9_git/sort.c
+> git status --short lab9_git
+> git status --short lab9_git
+ M lab9_git/sort.c
+> git add lab9_git/sort.c
+> git status --short lab9_git
+M  lab9_git/sort.c
+> git status --short lab9_git
+MM lab9_git/sort.c
+> git commit -m Explain sorting method
+[master 725d153] Explain sorting method
+ 1 file changed, 1 insertion(+)
+> git status --short lab9_git
+ M lab9_git/sort.c
+> git log --oneline -3
+725d153 Explain sorting method
+dbaddbd Add insertion sort
+3f7f196 Add practice folder
+> git add lab9_git/sort.c
+> git commit -m Update comment
+[master 6c7ba71] Update comment
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+> git push -u origin master
+branch 'master' set up to track 'origin/master'.
+> git branch mybranch
+> git branch
+* master
+  mybranch
+> git switch mybranch
+> git status --short --branch
+## mybranch
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 10/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 5/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 6/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 7/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 8/"
+> git add lab9_git/file1.txt
+> git commit -m Add file1 on mybranch
+[mybranch 28e0cbd] Add file1 on mybranch
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lab9_git/file1.txt
+> git log --oneline --graph -3
+* 28e0cbd Add file1 on mybranch
+* 6c7ba71 Update comment
+* 725d153 Explain sorting method
+> git switch master
+Your branch is up to date with 'origin/master'.
+> git add lab9_git/file2.txt
+> git commit -m Add file2 on master
+[master 3695b64] Add file2 on master
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lab9_git/file2.txt
+> git log --oneline --graph --all -6
+* 3695b64 Add file2 on master
+| * 28e0cbd Add file1 on mybranch
+|/  
+* 6c7ba71 Update comment
+* 725d153 Explain sorting method
+* dbaddbd Add insertion sort
+* 3f7f196 Add practice folder
+> git switch mybranch
+> git diff --stat mybranch master
+ lab9_git/file1.txt | 1 -
+ lab9_git/file2.txt | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+> git diff lab9_git/sort.c
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index f04c0dd..40cbf61 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -1,3 +1,4 @@
++#include <stdio.h>
+ #include <stddef.h>
+ 
+ void sort(int a[], size_t count)
+@@ -12,4 +13,14 @@ void sort(int a[], size_t count)
+         }
+     }
+ }
+-/* Проверяется на целых числах. */
++int main(void)
++{
++    int a[] = {4, 2, 0};
++    size_t count = sizeof a / sizeof a[0];
++    sort(a, count);
++    for (size_t i = 0; i < count; ++i) {
++        printf("%d ", a[i]);
++    }
++    puts("");
++    return 0;
++}
+> git diff --staged lab9_git/sort.c
+> git add lab9_git/sort.c
+> git diff lab9_git/sort.c
+> git diff --staged lab9_git/sort.c
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index f04c0dd..40cbf61 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -1,3 +1,4 @@
++#include <stdio.h>
+ #include <stddef.h>
+ 
+ void sort(int a[], size_t count)
+@@ -12,4 +13,14 @@ void sort(int a[], size_t count)
+         }
+     }
+ }
+-/* Проверяется на целых числах. */
++int main(void)
++{
++    int a[] = {4, 2, 0};
++    size_t count = sizeof a / sizeof a[0];
++    sort(a, count);
++    for (size_t i = 0; i < count; ++i) {
++        printf("%d ", a[i]);
++    }
++    puts("");
++    return 0;
++}
+> git diff lab9_git/sort.c
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index 40cbf61..41579d7 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -15,7 +15,7 @@ void sort(int a[], size_t count)
+ }
+ int main(void)
+ {
+-    int a[] = {4, 2, 0};
++    int a[] = {4, 0};
+     size_t count = sizeof a / sizeof a[0];
+     sort(a, count);
+     for (size_t i = 0; i < count; ++i) {
+> git diff --staged lab9_git/sort.c
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index f04c0dd..40cbf61 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -1,3 +1,4 @@
++#include <stdio.h>
+ #include <stddef.h>
+ 
+ void sort(int a[], size_t count)
+@@ -12,4 +13,14 @@ void sort(int a[], size_t count)
+         }
+     }
+ }
+-/* Проверяется на целых числах. */
++int main(void)
++{
++    int a[] = {4, 2, 0};
++    size_t count = sizeof a / sizeof a[0];
++    sort(a, count);
++    for (size_t i = 0; i < count; ++i) {
++        printf("%d ", a[i]);
++    }
++    puts("");
++    return 0;
++}
+> git status --short lab9_git
+MM lab9_git/sort.c
+> git restore --staged lab9_git/sort.c
+> git status --short lab9_git
+ M lab9_git/sort.c
+> git add lab9_git/sort.c
+> git commit -m Run sorting from main
+[mybranch 6ed26aa] Run sorting from main
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+> git log --oneline -3
+6ed26aa Run sorting from main
+28e0cbd Add file1 on mybranch
+6c7ba71 Update comment
+> git status --short lab9_git
+ M lab9_git/sort.c
+> git diff lab9_git/sort.c
+diff --git a/lab9_git/sort.c b/lab9_git/sort.c
+index 41579d7..b88673c 100644
+--- a/lab9_git/sort.c
++++ b/lab9_git/sort.c
+@@ -22,5 +22,6 @@ int main(void)
+         printf("%d ", a[i]);
+     }
+     puts("");
++    puts("hello git");
+     return 0;
+ }
+> git restore lab9_git/sort.c
+> git status --short lab9_git
+> git push -u origin mybranch
+branch 'mybranch' set up to track 'origin/mybranch'.
+> git switch master
+Your branch is ahead of 'origin/master' by 1 commit.
+  (use "git push" to publish your local commits)
+> git add lab9_git/greeting.txt
+> git commit -m Add file greeting.txt
+[master fc7e8be] Add file greeting.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lab9_git/greeting.txt
+> git add lab9_git/greeting.txt
+> git commit -m Add content to greeting.txt
+[master 54e2d1a] Add content to greeting.txt
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+> git switch -c feature/uppercase
+> git status --short --branch
+## feature/uppercase
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 10/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 5/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 6/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 7/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 8/"
+> git add lab9_git/greeting.txt
+> git commit -m Uppercase the greeting
+[feature/uppercase 417c2f5] Uppercase the greeting
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+> git branch
+* feature/uppercase
+  master
+  mybranch
+> git log --oneline --graph --all -7
+* 417c2f5 Uppercase the greeting
+* 54e2d1a Add content to greeting.txt
+* fc7e8be Add file greeting.txt
+* 3695b64 Add file2 on master
+| * 6ed26aa Run sorting from main
+| * 28e0cbd Add file1 on mybranch
+|/  
+* 6c7ba71 Update comment
+> git switch master
+Your branch is ahead of 'origin/master' by 3 commits.
+  (use "git push" to publish your local commits)
+> git show HEAD:lab9_git/greeting.txt
+hello
+> git diff master feature/uppercase lab9_git/greeting.txt
+diff --git a/lab9_git/greeting.txt b/lab9_git/greeting.txt
+index ef0493b..2870657 100644
+--- a/lab9_git/greeting.txt
++++ b/lab9_git/greeting.txt
+@@ -1 +1 @@
+-hello
++HELLO
+> git merge --ff-only feature/uppercase
+Updating 54e2d1a..417c2f5
+Fast-forward
+ lab9_git/greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+> git show HEAD:lab9_git/greeting.txt
+HELLO
+> git branch -d feature/uppercase
+Deleted branch feature/uppercase (was 417c2f5).
+> git merge --no-edit mybranch
+Merge made by the 'ort' strategy.
+ lab9_git/file1.txt |  1 +
+ lab9_git/sort.c    | 13 ++++++++++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+ create mode 100644 lab9_git/file1.txt
+> git log --oneline --graph --all -9
+*   e5cfc59 Merge branch 'mybranch'
+|\  
+| * 6ed26aa Run sorting from main
+| * 28e0cbd Add file1 on mybranch
+* | 417c2f5 Uppercase the greeting
+* | 54e2d1a Add content to greeting.txt
+* | fc7e8be Add file greeting.txt
+* | 3695b64 Add file2 on master
+|/  
+* 6c7ba71 Update comment
+* 725d153 Explain sorting method
+> git push origin master
+> git add lab9_git/file.txt
+> git commit -m Add base fact
+[master 0eda96c] Add base fact
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lab9_git/file.txt
+> git switch -c branch1
+> git add lab9_git/file.txt
+> git commit -m Describe relevant fact
+[branch1 9b3ec14] Describe relevant fact
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+> git switch master
+Your branch is ahead of 'origin/master' by 1 commit.
+  (use "git push" to publish your local commits)
+> git add lab9_git/file.txt
+> git commit -m Describe indispensable truth
+[master 085f482] Describe indispensable truth
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+> git log --oneline --graph --all -7
+* 9b3ec14 Describe relevant fact
+| * 085f482 Describe indispensable truth
+|/  
+* 0eda96c Add base fact
+*   e5cfc59 Merge branch 'mybranch'
+|\  
+| * 6ed26aa Run sorting from main
+| * 28e0cbd Add file1 on mybranch
+* | 417c2f5 Uppercase the greeting
+> git merge branch1
+Auto-merging lab9_git/file.txt
+CONFLICT (content): Merge conflict in lab9_git/file.txt
+Automatic merge failed; fix conflicts and then commit the result.
+> git status --short
+UU lab9_git/file.txt
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 10/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 5/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 6/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 7/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 8/"
+<<<<<<< HEAD
+This is an indispensable truth!
+=======
+This is a relevant fact
+>>>>>>> branch1
+> git add lab9_git/file.txt
+> git commit -m Resolve conflicting facts
+[master dfc16a0] Resolve conflicting facts
+> git push origin master
+> git add lab9_git/mergesort.py
+> git commit -m Add base sort stub
+[master bd221f7] Add base sort stub
+ 1 file changed, 2 insertions(+)
+ create mode 100644 lab9_git/mergesort.py
+> git switch -c Mergesort-Impl
+> git add lab9_git/mergesort.py
+> git commit -m Add right merge implementations
+[Mergesort-Impl 1336ea4] Add right merge implementations
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+> git switch master
+Your branch is ahead of 'origin/master' by 1 commit.
+  (use "git push" to publish your local commits)
+> git add lab9_git/mergesort.py
+> git commit -m Add left merge implementations
+[master c8bae61] Add left merge implementations
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+> git log --oneline --graph --all -7
+* 1336ea4 Add right merge implementations
+| * c8bae61 Add left merge implementations
+|/  
+* bd221f7 Add base sort stub
+*   dfc16a0 Resolve conflicting facts
+|\  
+| * 9b3ec14 Describe relevant fact
+* | 085f482 Describe indispensable truth
+|/  
+* 0eda96c Add base fact
+> git branch
+  Mergesort-Impl
+  branch1
+* master
+  mybranch
+> git merge Mergesort-Impl
+Auto-merging lab9_git/mergesort.py
+CONFLICT (content): Merge conflict in lab9_git/mergesort.py
+Automatic merge failed; fix conflicts and then commit the result.
+> git status --short
+UU lab9_git/mergesort.py
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 10/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 5/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 6/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 7/"
+?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 8/"
+> git add lab9_git/mergesort.py
+> git commit -m Resolve merge sort implementations
+[master c32d1e8] Resolve merge sort implementations
+> git log --oneline --graph --all -12
+*   c32d1e8 Resolve merge sort implementations
+|\  
+| * 1336ea4 Add right merge implementations
+* | c8bae61 Add left merge implementations
+|/  
+* bd221f7 Add base sort stub
+*   dfc16a0 Resolve conflicting facts
+|\  
+| * 9b3ec14 Describe relevant fact
+* | 085f482 Describe indispensable truth
+|/  
+* 0eda96c Add base fact
+*   e5cfc59 Merge branch 'mybranch'
+|\  
+| * 6ed26aa Run sorting from main
+| * 28e0cbd Add file1 on mybranch
+* | 417c2f5 Uppercase the greeting
+> git push origin master
