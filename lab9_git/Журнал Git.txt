@@ -4,7 +4,7 @@ Initialized empty Git repository in ./.git/
 > git remote add origin programming-remote.git
 > git add lab9_git/README.md
 > git commit -m Add practice folder
-[master (root-commit) 3f7f196] Add practice folder
+[master (root-commit) 234d279] Add practice folder
  1 file changed, 1 insertion(+)
  create mode 100644 lab9_git/README.md
 > git status --short --branch
@@ -15,14 +15,14 @@ Initialized empty Git repository in ./.git/
 ?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 7/"
 ?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 8/"
 > git log --oneline -1
-3f7f196 Add practice folder
+234d279 Add practice folder
 > git status --short lab9_git
 ?? lab9_git/sort.c
 > git add lab9_git/sort.c
 > git status --short lab9_git
 A  lab9_git/sort.c
 > git commit -m Add insertion sort
-[master dbaddbd] Add insertion sort
+[master dffaa61] Add insertion sort
  1 file changed, 14 insertions(+)
  create mode 100644 lab9_git/sort.c
 > git status --short lab9_git
@@ -34,17 +34,17 @@ M  lab9_git/sort.c
 > git status --short lab9_git
 MM lab9_git/sort.c
 > git commit -m Explain sorting method
-[master 725d153] Explain sorting method
+[master 4e98980] Explain sorting method
  1 file changed, 1 insertion(+)
 > git status --short lab9_git
  M lab9_git/sort.c
 > git log --oneline -3
-725d153 Explain sorting method
-dbaddbd Add insertion sort
-3f7f196 Add practice folder
+4e98980 Explain sorting method
+dffaa61 Add insertion sort
+234d279 Add practice folder
 > git add lab9_git/sort.c
 > git commit -m Update comment
-[master 6c7ba71] Update comment
+[master da158dd] Update comment
  1 file changed, 1 insertion(+), 1 deletion(-)
 > git push -u origin master
 branch 'master' set up to track 'origin/master'.
@@ -62,28 +62,28 @@ branch 'master' set up to track 'origin/master'.
 ?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 8/"
 > git add lab9_git/file1.txt
 > git commit -m Add file1 on mybranch
-[mybranch 28e0cbd] Add file1 on mybranch
+[mybranch 09b0196] Add file1 on mybranch
  1 file changed, 1 insertion(+)
  create mode 100644 lab9_git/file1.txt
 > git log --oneline --graph -3
-* 28e0cbd Add file1 on mybranch
-* 6c7ba71 Update comment
-* 725d153 Explain sorting method
+* 09b0196 Add file1 on mybranch
+* da158dd Update comment
+* 4e98980 Explain sorting method
 > git switch master
 Your branch is up to date with 'origin/master'.
 > git add lab9_git/file2.txt
 > git commit -m Add file2 on master
-[master 3695b64] Add file2 on master
+[master 68b198e] Add file2 on master
  1 file changed, 1 insertion(+)
  create mode 100644 lab9_git/file2.txt
 > git log --oneline --graph --all -6
-* 3695b64 Add file2 on master
-| * 28e0cbd Add file1 on mybranch
+* 68b198e Add file2 on master
+| * 09b0196 Add file1 on mybranch
 |/  
-* 6c7ba71 Update comment
-* 725d153 Explain sorting method
-* dbaddbd Add insertion sort
-* 3f7f196 Add practice folder
+* da158dd Update comment
+* 4e98980 Explain sorting method
+* dffaa61 Add insertion sort
+* 234d279 Add practice folder
 > git switch mybranch
 > git diff --stat mybranch master
  lab9_git/file1.txt | 1 -
@@ -191,12 +191,12 @@ MM lab9_git/sort.c
  M lab9_git/sort.c
 > git add lab9_git/sort.c
 > git commit -m Run sorting from main
-[mybranch 6ed26aa] Run sorting from main
+[mybranch f477f68] Run sorting from main
  1 file changed, 12 insertions(+), 1 deletion(-)
 > git log --oneline -3
-6ed26aa Run sorting from main
-28e0cbd Add file1 on mybranch
-6c7ba71 Update comment
+f477f68 Run sorting from main
+09b0196 Add file1 on mybranch
+da158dd Update comment
 > git status --short lab9_git
  M lab9_git/sort.c
 > git diff lab9_git/sort.c
@@ -220,12 +220,12 @@ Your branch is ahead of 'origin/master' by 1 commit.
   (use "git push" to publish your local commits)
 > git add lab9_git/greeting.txt
 > git commit -m Add file greeting.txt
-[master fc7e8be] Add file greeting.txt
+[master 8e04c18] Add file greeting.txt
  1 file changed, 1 insertion(+)
  create mode 100644 lab9_git/greeting.txt
 > git add lab9_git/greeting.txt
 > git commit -m Add content to greeting.txt
-[master 54e2d1a] Add content to greeting.txt
+[master c880613] Add content to greeting.txt
  1 file changed, 1 insertion(+), 1 deletion(-)
 > git switch -c feature/uppercase
 > git status --short --branch
@@ -237,21 +237,21 @@ Your branch is ahead of 'origin/master' by 1 commit.
 ?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 8/"
 > git add lab9_git/greeting.txt
 > git commit -m Uppercase the greeting
-[feature/uppercase 417c2f5] Uppercase the greeting
+[feature/uppercase b704e25] Uppercase the greeting
  1 file changed, 1 insertion(+), 1 deletion(-)
 > git branch
 * feature/uppercase
   master
   mybranch
 > git log --oneline --graph --all -7
-* 417c2f5 Uppercase the greeting
-* 54e2d1a Add content to greeting.txt
-* fc7e8be Add file greeting.txt
-* 3695b64 Add file2 on master
-| * 6ed26aa Run sorting from main
-| * 28e0cbd Add file1 on mybranch
+* b704e25 Uppercase the greeting
+* c880613 Add content to greeting.txt
+* 8e04c18 Add file greeting.txt
+* 68b198e Add file2 on master
+| * f477f68 Run sorting from main
+| * 09b0196 Add file1 on mybranch
 |/  
-* 6c7ba71 Update comment
+* da158dd Update comment
 > git switch master
 Your branch is ahead of 'origin/master' by 3 commits.
   (use "git push" to publish your local commits)
@@ -266,14 +266,14 @@ index ef0493b..2870657 100644
 -hello
 +HELLO
 > git merge --ff-only feature/uppercase
-Updating 54e2d1a..417c2f5
+Updating c880613..b704e25
 Fast-forward
  lab9_git/greeting.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 > git show HEAD:lab9_git/greeting.txt
 HELLO
 > git branch -d feature/uppercase
-Deleted branch feature/uppercase (was 417c2f5).
+Deleted branch feature/uppercase (was b704e25).
 > git merge --no-edit mybranch
 Merge made by the 'ort' strategy.
  lab9_git/file1.txt |  1 +
@@ -281,45 +281,45 @@ Merge made by the 'ort' strategy.
  2 files changed, 13 insertions(+), 1 deletion(-)
  create mode 100644 lab9_git/file1.txt
 > git log --oneline --graph --all -9
-*   e5cfc59 Merge branch 'mybranch'
+*   a86ef15 Merge branch 'mybranch'
 |\  
-| * 6ed26aa Run sorting from main
-| * 28e0cbd Add file1 on mybranch
-* | 417c2f5 Uppercase the greeting
-* | 54e2d1a Add content to greeting.txt
-* | fc7e8be Add file greeting.txt
-* | 3695b64 Add file2 on master
+| * f477f68 Run sorting from main
+| * 09b0196 Add file1 on mybranch
+* | b704e25 Uppercase the greeting
+* | c880613 Add content to greeting.txt
+* | 8e04c18 Add file greeting.txt
+* | 68b198e Add file2 on master
 |/  
-* 6c7ba71 Update comment
-* 725d153 Explain sorting method
+* da158dd Update comment
+* 4e98980 Explain sorting method
 > git push origin master
 > git add lab9_git/file.txt
 > git commit -m Add base fact
-[master 0eda96c] Add base fact
+[master a2e9072] Add base fact
  1 file changed, 1 insertion(+)
  create mode 100644 lab9_git/file.txt
 > git switch -c branch1
 > git add lab9_git/file.txt
 > git commit -m Describe relevant fact
-[branch1 9b3ec14] Describe relevant fact
+[branch1 7ad6e7a] Describe relevant fact
  1 file changed, 1 insertion(+), 1 deletion(-)
 > git switch master
 Your branch is ahead of 'origin/master' by 1 commit.
   (use "git push" to publish your local commits)
 > git add lab9_git/file.txt
 > git commit -m Describe indispensable truth
-[master 085f482] Describe indispensable truth
+[master f31a45f] Describe indispensable truth
  1 file changed, 1 insertion(+), 1 deletion(-)
 > git log --oneline --graph --all -7
-* 9b3ec14 Describe relevant fact
-| * 085f482 Describe indispensable truth
+* 7ad6e7a Describe relevant fact
+| * f31a45f Describe indispensable truth
 |/  
-* 0eda96c Add base fact
-*   e5cfc59 Merge branch 'mybranch'
+* a2e9072 Add base fact
+*   a86ef15 Merge branch 'mybranch'
 |\  
-| * 6ed26aa Run sorting from main
-| * 28e0cbd Add file1 on mybranch
-* | 417c2f5 Uppercase the greeting
+| * f477f68 Run sorting from main
+| * 09b0196 Add file1 on mybranch
+* | b704e25 Uppercase the greeting
 > git merge branch1
 Auto-merging lab9_git/file.txt
 CONFLICT (content): Merge conflict in lab9_git/file.txt
@@ -338,36 +338,36 @@ This is a relevant fact
 >>>>>>> branch1
 > git add lab9_git/file.txt
 > git commit -m Resolve conflicting facts
-[master dfc16a0] Resolve conflicting facts
+[master 8aa817a] Resolve conflicting facts
 > git push origin master
 > git add lab9_git/mergesort.py
 > git commit -m Add base sort stub
-[master bd221f7] Add base sort stub
+[master 7d3ed1d] Add base sort stub
  1 file changed, 2 insertions(+)
  create mode 100644 lab9_git/mergesort.py
 > git switch -c Mergesort-Impl
 > git add lab9_git/mergesort.py
 > git commit -m Add right merge implementations
-[Mergesort-Impl 1336ea4] Add right merge implementations
+[Mergesort-Impl 82c80f5] Add right merge implementations
  1 file changed, 21 insertions(+), 2 deletions(-)
 > git switch master
 Your branch is ahead of 'origin/master' by 1 commit.
   (use "git push" to publish your local commits)
 > git add lab9_git/mergesort.py
 > git commit -m Add left merge implementations
-[master c8bae61] Add left merge implementations
+[master 8e06c14] Add left merge implementations
  1 file changed, 21 insertions(+), 2 deletions(-)
 > git log --oneline --graph --all -7
-* 1336ea4 Add right merge implementations
-| * c8bae61 Add left merge implementations
+* 82c80f5 Add right merge implementations
+| * 8e06c14 Add left merge implementations
 |/  
-* bd221f7 Add base sort stub
-*   dfc16a0 Resolve conflicting facts
+* 7d3ed1d Add base sort stub
+*   8aa817a Resolve conflicting facts
 |\  
-| * 9b3ec14 Describe relevant fact
-* | 085f482 Describe indispensable truth
+| * 7ad6e7a Describe relevant fact
+* | f31a45f Describe indispensable truth
 |/  
-* 0eda96c Add base fact
+* a2e9072 Add base fact
 > git branch
   Mergesort-Impl
   branch1
@@ -386,23 +386,23 @@ UU lab9_git/mergesort.py
 ?? "\320\237\321\200\320\260\320\272\321\202\320\270\321\207\320\265\321\201\320\272\320\260\321\217 8/"
 > git add lab9_git/mergesort.py
 > git commit -m Resolve merge sort implementations
-[master c32d1e8] Resolve merge sort implementations
+[master ef78881] Resolve merge sort implementations
 > git log --oneline --graph --all -12
-*   c32d1e8 Resolve merge sort implementations
+*   ef78881 Resolve merge sort implementations
 |\  
-| * 1336ea4 Add right merge implementations
-* | c8bae61 Add left merge implementations
+| * 82c80f5 Add right merge implementations
+* | 8e06c14 Add left merge implementations
 |/  
-* bd221f7 Add base sort stub
-*   dfc16a0 Resolve conflicting facts
+* 7d3ed1d Add base sort stub
+*   8aa817a Resolve conflicting facts
 |\  
-| * 9b3ec14 Describe relevant fact
-* | 085f482 Describe indispensable truth
+| * 7ad6e7a Describe relevant fact
+* | f31a45f Describe indispensable truth
 |/  
-* 0eda96c Add base fact
-*   e5cfc59 Merge branch 'mybranch'
+* a2e9072 Add base fact
+*   a86ef15 Merge branch 'mybranch'
 |\  
-| * 6ed26aa Run sorting from main
-| * 28e0cbd Add file1 on mybranch
-* | 417c2f5 Uppercase the greeting
+| * f477f68 Run sorting from main
+| * 09b0196 Add file1 on mybranch
+* | b704e25 Uppercase the greeting
 > git push origin master
