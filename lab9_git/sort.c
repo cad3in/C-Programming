@@ -1,4 +1,3 @@
-/* Сортировка вставками. */
 #include <stddef.h>
 
 void sort(int a[], size_t count)
@@ -13,3 +12,4 @@ void sort(int a[], size_t count)
         }
     }
 }
+/* Проверяется на целых числах. */
